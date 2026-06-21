@@ -10,17 +10,11 @@ Runbooks for finding investment-related news, turning it into a Facebook backgro
 
 ## Install Locally
 
-Clone the repository into the local Codex skills folder:
+Install it into the local Codex skills folder:
 
 ```bash
 mkdir -p ~/.codex/skills
-git clone git@github.com:MrLudy-BxB/facebook-backgroundpost-skill.git ~/.codex/skills/facebook-backgroundpost-skill
-```
-
-If this machine uses account-specific GitHub SSH aliases, clone with the alias that has access to the repo:
-
-```bash
-git clone git@<github-ssh-alias>:MrLudy-BxB/facebook-backgroundpost-skill.git ~/.codex/skills/facebook-backgroundpost-skill
+git clone https://github.com/MrLudy-BxB/facebook-backgroundpost-skill.git ~/.codex/skills/facebook-backgroundpost-skill
 ```
 
 Then verify the files are present:
@@ -68,26 +62,3 @@ The agent must:
 - Verify the background is visible after publishing.
 - Retry with a shorter hook if Facebook removes the background.
 - Stop and report the blocker instead of accepting a plain text post when background is required.
-
-## SSH Notes For Multi-Account Machines
-
-Use SSH remotes, not HTTPS, when cloning or pushing from a machine with multiple GitHub accounts.
-
-Check the configured aliases:
-
-```bash
-cat ~/.ssh/config
-ssh -T git@github-shanti
-ssh -T git@github-englishnirin
-ssh -T git@github-stockporto
-```
-
-If the repo remote points to the wrong account, update it from inside the local repo:
-
-```bash
-git remote -v
-git remote set-url origin git@<github-ssh-alias>:MrLudy-BxB/facebook-backgroundpost-skill.git
-git remote -v
-```
-
-Replace `<github-ssh-alias>` with the alias that has access to `MrLudy-BxB/facebook-backgroundpost-skill`.
